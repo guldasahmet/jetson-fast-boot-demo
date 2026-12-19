@@ -1,32 +1,32 @@
-# Jetson Orin Nano • Güç düğmesinden ilk tahmine
+# Jetson Orin Nano • Cold start to first inference
 
-İlk sürümde cihazın güç düğmesine bastıktan sonra canlı kameradan ilk model çıktısını almak yaklaşık **38 saniye** sürüyordu. Aynı donanım ve modelle bu süreyi yaklaşık **5,7 saniyeye** indirdim.
+Time from power-on to first inference on a live camera frame fell from approximately 38 seconds to 5.7 seconds on the same Jetson Orin Nano and model.
 
-![Video modunda araç ve yaya tespitleri ile ilk tahmine kadar geçen süreyi gösteren sonuç ekranı](docs/assets/inference-result.png)
+![Application showing a street scene and a 6.01-second result in video mode](docs/assets/inference-result.png)
 
-*Teknik rapor, Şekil 2 · Ekrandaki 6,01 saniye, 5 Kasım 2026 tarihli ara sürümün video modunda ölçüldü. Güncel sürümde canlı kamerayla iki soğuk açılışın ortalaması yaklaşık 5,7 saniye.*
+*Technical report, Figure 2. The 6.01 s reading comes from an earlier build running a video file on November 5, 2026. The measurements below use a live camera.*
 
-## Canlı kamerayla soğuk açılış testi
+## Cold-start measurements
 
-Başlangıç noktası cihaz tamamen kapalıyken güç düğmesine basılması, bitiş noktası ise ilk tahminin hazır olmasıydı. İşletim sisteminin açılış ekranını ya da ağ bağlantısının kurulmasını bitiş ölçütü olarak kullanmadım.
+Timing starts when the power button is pressed on a fully powered-off device and ends when the first inference result is available. The desktop and network may become available at different times.
 
-| Canlı kamerayla soğuk açılış | Süre |
+| Configuration | Elapsed time |
 | --- | ---: |
-| İlk yapılandırma | ≈ 38 sn |
-| Son yapılandırma · 1. deneme | 5,745 sn |
-| Son yapılandırma · 2. deneme | 5,631 sn |
+| Baseline | ≈ 38 s |
+| Optimized build · run 1 | 5.745 s |
+| Optimized build · run 2 | 5.631 s |
 
-İki ölçümün ortalaması **5,688 sn**. Bu yaklaşık %85 kısalma anlamına geliyor. İki deneme uzun dönem kararlılığını değerlendirmek için yeterli değil.
+The two optimized runs averaged **5.688 s**, an estimated **85% reduction**. Two runs are insufficient to establish long-term variability.
 
 <details>
-<summary>Canlı kamera demosu ve harici kronometre</summary>
+<summary>Live camera demo and external stopwatch</summary>
 
-<p align="center"><img src="docs/assets/desk.jpg" width="360" alt="Güç düğmesi ve harici kronometre"><br><img src="docs/assets/display.jpg" width="170" alt="Uygulama ekranındaki 5,75 saniyelik süre"></p>
+<p align="center"><img src="docs/assets/desk.jpg" width="360" alt="Bench setup with a phone stopwatch"><br><img src="docs/assets/display.jpg" width="170" alt="Application timer showing 5.75 seconds"></p>
 
-Telefonla tuttuğum süre elle başlatılıp durduruldu. Alttaki görüntü uygulamanın kendi sayacından alınan ayrıntıyı gösteriyor. Tabloda proje ölçümlerini kullandım.
+The phone stopwatch was operated manually. The second image shows a close-up of the application timer. The table uses the recorded test measurements.
 
 </details>
 
 ---
 
-[Ahmet Güldaş](https://github.com/guldasahmet) · Spikedge staj çalışması, 2026. Bu depo yalnızca sonuçları ve demo görüntülerini içerir. Kaynak kod ve iç mimari paylaşılmamaktadır.
+[Ahmet Güldaş](https://github.com/guldasahmet) · Spikedge internship, 2026. This case study includes demonstration images and observations. The source code and internal design remain private.
